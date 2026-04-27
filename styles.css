@@ -527,6 +527,35 @@ body {
 .gs-legend-name  { font-size: 13px; font-weight: 600; color: var(--ink); }
 .gs-legend-count { font-family: var(--mono); font-size: 10px; color: var(--ink-muted); }
 
+/* Deck two-column layout */
+.gs-deck-body {
+  display: grid;
+  grid-template-columns: 1fr 256px;
+  gap: 0 28px;
+  align-items: start;
+}
+
+.gs-deck-right {
+  position: sticky;
+  top: 20px;
+}
+
+.gs-deck-right .gs-info-panel {
+  margin-top: 0;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (max-width: 900px) {
+  .gs-deck-body { grid-template-columns: 1fr; }
+  .gs-deck-right { position: static; }
+  .gs-deck-right .gs-info-panel {
+    margin-top: 28px;
+    flex-direction: row;
+    gap: 20px;
+  }
+}
+
 /* Month grid */
 .gs-month-grid { display: flex; flex-direction: column; }
 
