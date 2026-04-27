@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en" data-theme="hanji">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go-Stop 고스톱 — A Visual Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Go-Stop 고스톱 — A Visual Guide">
+<meta property="og:description" content="Learn Go-Stop in five minutes. A visual guide to the Korean card game — Hwatu deck, scoring combos, special events, and the Go/Stop decision.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin></script>
+
+<script type="text/babel" src="lib/cards.jsx"></script>
+<script type="text/babel" src="../lib/section-deck.jsx"></script>
+<script type="text/babel" src="../lib/section-gameplay.jsx"></script>
+<script type="text/babel" src="../lib/section-events.jsx"></script>
+<script type="text/babel" src="../lib/section-scoring.jsx"></script>
+<script type="text/babel" src="../lib/section-gostop.jsx"></script>
+
+<script type="text/babel">
+
+const SECTIONS = [
+  { id: 'section-deck',     num: '01', label: 'The Cards' },
+  { id: 'section-gameplay', num: '02', label: 'How to Play' },
+  { id: 'section-events',   num: '03', label: 'Special Events' },
+  { id: 'section-scoring',  num: '04', label: 'Scoring' },
+  { id: 'section-gostop',   num: '05', label: 'Go or Stop' },
+];
+
+const THEMES = [
+  { id: 'hanji',    label: 'Hanji' },
+  { id: 'dancheong', label: 'Dancheong' },
+  { id: 'ink',      label: 'Ink' },
+];
+
+function App() {
+  const [theme, setTheme] = React.useState('hanji');
+  const [active, setActive] = React.useState('section-deck');
+  const [mobileOpen, setMobileOpen] = React.useState(false);
+
+  React.useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+
+  // Scroll spy
+  React.useEffect(() => {
+    const obs = new IntersectionObserver(
+      entries => {
+        for (const en of entries) {
+          if (en.isIntersecting) setActive(en.target.id);
+        }
+      },
+      { rootMargin: '-30% 0px -60% 0px' }
+    );
+    for (const s of SECTIONS) {
+      const el = document.getElementById(s.id);
+      if (el) obs.observe(el);
+    }
+    return () => obs.disconnect();
+  }, []);
+
+  const scrollTo = id => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setMobileOpen(false);
+  };
+
+  const activeSection = SECTIONS.find(s => s.id === active) || SECTIONS[0];
+
+  return (
+    <>
+      {/* ---- Desktop sidebar ---- */}
+      <aside className="gs-sidenav">
+        <div className="gs-brand">
+          Go-Stop <span className="gs-brand-ko">고스톱</span>
+        </div>
+
+        <nav className="gs-nav">
+          {SECTIONS.map(s => (
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              className={active === s.id ? 'is-active' : ''}
+              onClick={e => { e.preventDefault(); scrollTo(s.id); }}
+            >
+              <span className="gs-nav-num">{s.num}</span>
+              <span className="gs-nav-label">{s.label}</span>
+            </a>
+          ))}
+        </nav>
+
+        <div className="gs-theme-section">
+          <div className="gs-theme-label">Theme</div>
+          <div className="gs-theme-btns">
+            {THEMES.map(t => (
+              <button
+                key={t.id}
+                className={`gs-theme-btn${theme === t.id ? ' is-active' : ''}`}
+                onClick={() => setTheme(t.id)}
+              >{t.label}</button>
+            ))}
+          </div>
+        </div>
+      </aside>
+
+      {/* ---- Mobile topbar ---- */}
+      <header className="gs-topbar-mobile">
+        <div className="gs-topbar-row">
+          <div className="gs-brand">
+            Go-Stop <span className="gs-brand-ko">고스톱</span>
+          </div>
+          <button
+            className="gs-menu-btn"
+            onClick={() => setMobileOpen(o => !o)}
+            aria-expanded={mobileOpen}
+          >
+            <span style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
+              {activeSection.num} · {activeSection.label}
+            </span>
+            <div className="gs-menu-icon">
+              <span /><span /><span />
+            </div>
+          </button>
+        </div>
+        {mobileOpen && (
+          <nav className="gs-nav-mobile">
+            {SECTIONS.map(s => (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                className={active === s.id ? 'is-active' : ''}
+                onClick={e => { e.preventDefault(); scrollTo(s.id); }}
+              >
+                <span className="gs-nav-num">{s.num}</span>
+                {s.label}
+              </a>
+            ))}
+            <div style={{ padding: '12px 4px 4px', display: 'flex', gap: 6 }}>
+              {THEMES.map(t => (
+                <button
+                  key={t.id}
+                  className={`gs-theme-btn${theme === t.id ? ' is-active' : ''}`}
+                  onClick={() => setTheme(t.id)}
+                >{t.label}</button>
+              ))}
+            </div>
+          </nav>
+        )}
+      </header>
+
+      {/* ---- Main layout ---- */}
+      <div className="gs-layout">
+        <div>{/* spacer for sidebar */}</div>
+        <div className="gs-main-wrap">
+          <div className="gs-main">
+            <Hero scrollTo={scrollTo} />
+            <SectionDeck />
+            <SectionGameplay />
+            <SectionEvents />
+            <SectionScoring />
+            <SectionGoStop />
+            <Footer />
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+/* ---- Hero ---- */
+function Hero({ scrollTo }) {
+  const HERO_CARD_IDS = [
+    'jan-bright',
+    'mar-bright',
+    'aug-bright',
+    'nov-bright',
+    'dec-bright',
+  ];
+
+  return (
+    <section className="gs-hero">
+      <div className="gs-hero-kicker">A visual guide · 시각적 안내서</div>
+      <h1>
+        Learn <em>Go-Stop</em>
+        <span className="gs-hero-ko">고스톱</span>
+      </h1>
+
+      <div className="gs-hero-meta">
+        <div>
+          <strong>48</strong>
+          cards in the deck
+        </div>
+        <div>
+          <strong>12</strong>
+          months represented
+        </div>
+        <div>
+          <strong>2 – 3</strong>
+          active players
+        </div>
+        <div>
+          <strong>4</strong>
+          card types
+        </div>
+      </div>
+
+      <p style={{
+        fontSize: 16,
+        color: 'var(--ink-soft)',
+        maxWidth: 560,
+        lineHeight: 1.7,
+        marginBottom: 36,
+      }}>
+        Go-Stop (고스톱) is Korea's most popular card game, played with a 48-card
+        Hwatu (화투) flower deck. Capture cards by matching months, build scoring
+        combinations, then decide: <em>take your winnings now</em> — or push for more?
+      </p>
+
+      {/* The 5 Bright cards */}
+      <div>
+        <div style={{
+          fontFamily: 'var(--mono)',
+          fontSize: 10,
+          letterSpacing: 1.5,
+          textTransform: 'uppercase',
+          color: 'var(--ink-muted)',
+          marginBottom: 10,
+        }}>The five Bright cards (광) — one per season</div>
+        <div className="gs-hero-cards">
+          {HERO_CARD_IDS.map((id, i) => (
+            <div
+              key={id}
+              style={{
+                animation: `gsCardIn 500ms cubic-bezier(.3,.7,.3,1) ${i * 80}ms both`,
+              }}
+            >
+              <HwatuCard cardId={id} size="lg" />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div
+        style={{
+          marginTop: 40,
+          display: 'flex',
+          gap: 10,
+        }}
+      >
+        <button
+          onClick={() => scrollTo('section-deck')}
+          style={{
+            padding: '10px 22px',
+            background: 'var(--accent)',
+            color: '#fff',
+            border: 'none',
+            borderRadius: 8,
+            cursor: 'pointer',
+            fontFamily: 'var(--sans)',
+            fontWeight: 600,
+            fontSize: 14,
+          }}
+        >
+          Start learning →
+        </button>
+        <button
+          onClick={() => scrollTo('section-scoring')}
+          style={{
+            padding: '10px 22px',
+            background: 'transparent',
+            color: 'var(--ink-soft)',
+            border: '1px solid var(--rule)',
+            borderRadius: 8,
+            cursor: 'pointer',
+            fontFamily: 'var(--sans)',
+            fontWeight: 500,
+            fontSize: 14,
+          }}
+        >
+          Jump to scoring
+        </button>
+      </div>
+    </section>
+  );
+}
+
+/* ---- Footer ---- */
+function Footer() {
+  return (
+    <footer className="gs-footer">
+      <div className="gs-footer-brand">Go-Stop <em style={{ fontStyle: 'italic' }}>고스톱</em></div>
+      <div>
+        A visual guide for total beginners.
+      </div>
+      <div style={{ marginTop: 8 }}>
+        Card images: Hwatu SVGs from{' '}
+        <a
+          href="https://commons.wikimedia.org/wiki/Category:Hwatu"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ color: 'var(--accent)' }}
+        >
+          Wikimedia Commons
+        </a>
+        , public domain.
+        Rules compiled from{' '}
+        <a
+          href="https://www.pagat.com/fishing/gostop.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ color: 'var(--accent)' }}
+        >
+          Pagat.com
+        </a>
+        {' '}and{' '}
+        <a
+          href="https://en.wikipedia.org/wiki/Go-Stop"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ color: 'var(--accent)' }}
+        >
+          Wikipedia
+        </a>.
+      </div>
+    </footer>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
