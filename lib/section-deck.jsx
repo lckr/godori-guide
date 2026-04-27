@@ -70,74 +70,79 @@ function SectionDeck() {
         </p>
       )}
 
-      {/* Month grid */}
-      <div className="gs-month-grid" onClick={() => setSelected(null)}>
-        {visibleMonths.map(month => (
-          <div key={month.num} className="gs-month-row">
-            <div className="gs-month-label">
-              <div className="gs-month-num">Month {String(month.num).padStart(2, '0')}</div>
-              <div className="gs-month-name">{month.name}</div>
-              <div className="gs-month-plant">{month.plant} · {month.plantKo}</div>
-            </div>
-            <div className="gs-month-cards">
-              {month.cards.map(card => (
-                <HwatuCardWithLabel
-                  key={card.id}
-                  cardId={card.id}
-                  size="md"
-                  selected={activeId === card.id}
-                  dimmed={activeId && activeId !== card.id}
-                  onMouseEnter={isTouch ? undefined : () => setHovered(card.id)}
-                  onMouseLeave={isTouch ? undefined : () => setHovered(h => h === card.id ? null : h)}
-                  onClick={e => {
-                    e.stopPropagation();
-                    setSelected(s => s === card.id ? null : card.id);
-                  }}
-                />
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Info panel */}
-      <div className="gs-info-panel">
-        {activeCard ? (
-          <>
-            <div className="gs-info-card-img">
-              <HwatuCard cardId={activeCard.id} size="lg" />
-            </div>
-            <div className="gs-info-body">
-              <div className="gs-info-type">
-                <span className={`gs-badge ${activeCard.type}`}>
-                  {TYPE_META[activeCard.type].label} · {TYPE_META[activeCard.type].ko}
-                </span>
-                {activeCard.double && (
-                  <span className="gs-badge junk" style={{ marginLeft: 6 }}>Double Junk · 쌍피</span>
-                )}
-                {activeCard.godori && (
-                  <span className="gs-badge animal" style={{ marginLeft: 6 }}>Godori bird</span>
-                )}
-              </div>
-              <div className="gs-info-name">{activeCard.name}</div>
-              <div className="gs-info-month">
-                {activeCard.month.name} · {activeCard.month.plant} ({activeCard.month.plantKo})
-              </div>
-              {activeCard.note && (
-                <div className="gs-info-note">{activeCard.note}</div>
-              )}
-              {!activeCard.note && (
-                <div className="gs-info-note" style={{ color: 'var(--ink-muted)', fontStyle: 'italic' }}>
-                  A plain junk card — counts as 1 junk toward the 10-junk scoring threshold.
+      {/* Two-column body: month grid left, sticky info panel right */}
+      <div className="gs-deck-body">
+        <div className="gs-deck-left">
+          <div className="gs-month-grid" onClick={() => setSelected(null)}>
+            {visibleMonths.map(month => (
+              <div key={month.num} className="gs-month-row">
+                <div className="gs-month-label">
+                  <div className="gs-month-num">Month {String(month.num).padStart(2, '0')}</div>
+                  <div className="gs-month-name">{month.name}</div>
+                  <div className="gs-month-plant">{month.plant} · {month.plantKo}</div>
                 </div>
-              )}
-            </div>
-          </>
-        ) : (
-          <div className="gs-info-empty">
-            Hover or tap a card above to see its details →
+                <div className="gs-month-cards">
+                  {month.cards.map(card => (
+                    <HwatuCardWithLabel
+                      key={card.id}
+                      cardId={card.id}
+                      size="md"
+                      selected={activeId === card.id}
+                      dimmed={activeId && activeId !== card.id}
+                      onMouseEnter={isTouch ? undefined : () => setHovered(card.id)}
+                      onMouseLeave={isTouch ? undefined : () => setHovered(h => h === card.id ? null : h)}
+                      onClick={e => {
+                        e.stopPropagation();
+                        setSelected(s => s === card.id ? null : card.id);
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
-        )}
+        </div>
+
+        <div className="gs-deck-right">
+          <div className="gs-info-panel">
+            {activeCard ? (
+              <>
+                <div className="gs-info-card-img">
+                  <HwatuCard cardId={activeCard.id} size="lg" />
+                </div>
+                <div className="gs-info-body">
+                  <div className="gs-info-type">
+                    <span className={`gs-badge ${activeCard.type}`}>
+                      {TYPE_META[activeCard.type].label} · {TYPE_META[activeCard.type].ko}
+                    </span>
+                    {activeCard.double && (
+                      <span className="gs-badge junk" style={{ marginLeft: 6 }}>Double Junk · 쌍피</span>
+                    )}
+                    {activeCard.godori && (
+                      <span className="gs-badge animal" style={{ marginLeft: 6 }}>Godori bird</span>
+                    )}
+                  </div>
+                  <div className="gs-info-name">{activeCard.name}</div>
+                  <div className="gs-info-month">
+                    {activeCard.month.name} · {activeCard.month.plant} ({activeCard.month.plantKo})
+                  </div>
+                  {activeCard.note && (
+                    <div className="gs-info-note">{activeCard.note}</div>
+                  )}
+                  {!activeCard.note && (
+                    <div className="gs-info-note" style={{ color: 'var(--ink-muted)', fontStyle: 'italic' }}>
+                      A plain junk card — counts as 1 junk toward the 10-junk scoring threshold.
+                    </div>
+                  )}
+                </div>
+              </>
+            ) : (
+              <div className="gs-info-empty">
+                ← Click any card to see its details
+              </div>
+            )}
+          </div>
+        </div>
       </div>
 
       {/* Type summary table */}
