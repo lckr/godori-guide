@@ -79,6 +79,7 @@ body {
   font-size: 16px;
   line-height: 1.65;
   transition: background 220ms, color 220ms;
+  overflow-x: hidden;
 }
 
 /* ---- Layout ---- */
@@ -964,8 +965,14 @@ body {
 .gs-mult-table tr:last-child td { border-bottom: none; }
 .gs-mult-table tr:nth-child(even) td { background: var(--paper-sunken); }
 
-.gs-mult-table td:first-child  { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.gs-mult-table td:first-child  { font-weight: 600; color: var(--ink); white-space: nowrap; min-width: 140px; }
 .gs-mult-table td:last-child   { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--accent); text-align: right; white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .gs-mult-table td:first-child { white-space: normal; min-width: 0; }
+  .gs-mult-table td:last-child  { white-space: normal; font-size: 14px; }
+  .gs-mult-table { font-size: 13px; }
+}
 .gs-mult-table td:nth-child(2) { color: var(--ink-soft); }
 
 /* Nagari */
@@ -1026,7 +1033,7 @@ body {
   .gs-layout { grid-template-columns: 1fr; }
   .gs-sidenav { display: none; }
   .gs-topbar-mobile { display: block; }
-  .gs-main-wrap { grid-column: 1; }
+  .gs-main-wrap { grid-column: 1; min-width: 0; }
   .gs-main { padding-left: 24px; padding-right: 24px; }
   .gs-phases { grid-template-columns: 1fr; }
   .gs-decision { grid-template-columns: 1fr; }
@@ -1038,6 +1045,7 @@ body {
   .gs-hero-meta { gap: 20px; }
   .gs-month-row { grid-template-columns: 1fr; gap: 10px; }
   .gs-outcome-row { grid-template-columns: 1fr; gap: 4px; }
+  .gs-deal-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 }
 
 /* ---- Animations ---- */
