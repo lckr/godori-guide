@@ -62,8 +62,11 @@ function SectionGameplay() {
       </table>
 
       <div className="gs-callout" style={{ marginBottom: 40 }}>
-        Remaining cards form the <strong>draw stock</strong>. The dealer is determined by each player
-        drawing a random card — the earliest month wins the deal. A new dealer is chosen each hand.
+        Remaining cards form the <strong>draw stock</strong>. To determine the first dealer, each
+        player draws one card at random. <strong>During the day</strong> the player with the
+        latest (highest) month goes first; <strong>at night</strong> the earliest (lowest) month
+        goes first. Ties are broken by card value: Bright {'>'} Animal {'>'} Ribbon {'>'} Junk.
+        A new dealer is chosen the same way at the start of each hand.
       </div>
 
       {/* Phase cards */}
