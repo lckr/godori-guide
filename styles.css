@@ -610,7 +610,7 @@ body {
 }
 
 .gs-card-type-pip {
-  width: 5px; height: 5px;
+  width: 10px; height: 10px;
   border-radius: 50%;
   flex-shrink: 0;
 }

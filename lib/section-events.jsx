@@ -173,6 +173,42 @@ function SectionEvents() {
         ))}
       </div>
 
+      {/* Jokers — optional variant */}
+      <div style={{ marginTop: 36 }}>
+        <h3 className="gs-h3" style={{ marginBottom: 12 }}>Joker cards <span className="gs-badge junk" style={{ verticalAlign: 'middle', marginLeft: 8 }}>Optional</span></h3>
+        <div style={{ fontSize: 14, color: 'var(--ink-soft)', lineHeight: 1.65, marginBottom: 16, maxWidth: 600 }}>
+          Some decks include joker cards. The game plays fine without them — confirm with your group before shuffling them in.
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          {[
+            {
+              name: 'Playing a joker',
+              desc: 'Whenever you draw or play a joker, place it directly into your own capture pile — no matching required. Then immediately draw the top card of the stock and play it as a replacement for your normal turn phase.',
+            },
+            {
+              name: 'Scoring jokers',
+              desc: 'Jokers count as junk toward your junk total. The standard setup uses two jokers: one worth 2 junk and one worth 3 junk, making the full deck 50 cards.',
+            },
+          ].map(r => (
+            <div key={r.name} style={{
+              padding: '14px 18px',
+              border: '1px solid var(--rule)',
+              borderRadius: 8,
+              background: 'var(--paper-raised)',
+              display: 'grid',
+              gridTemplateColumns: '160px 1fr',
+              gap: 16,
+              alignItems: 'start',
+            }}>
+              <div style={{ fontFamily: 'var(--serif)', fontWeight: 700, fontSize: 15, color: 'var(--ink)', paddingTop: 2 }}>
+                {r.name}
+              </div>
+              <div style={{ fontSize: 13.5, color: 'var(--ink-soft)', lineHeight: 1.6 }}>{r.desc}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* Three-player special rules callout */}
       <div style={{ marginTop: 36 }}>
         <h3 className="gs-h3" style={{ marginBottom: 12 }}>Three-player special rules</h3>
